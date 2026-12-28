@@ -1,11 +1,11 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VINDICTA</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#160f28;color:#fff9ed;font-family:Arial,sans-serif;overflow:hidden;text-align:center}main{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding-bottom:5vh}.emblem{display:block;width:min(17vh,32vw);height:auto;aspect-ratio:57/28;flex:none}h1{font:900 min(14vw,22vh)/.94 Arial,sans-serif;letter-spacing:-.08em;margin:3vh .08em 2.6vh 0;transform:scaleX(.92)}p,button{font:bold clamp(12px,1vw,16px)/1.55 Arial;letter-spacing:.14em;margin:0}button{cursor:pointer;background:none;color:inherit;border:1px solid;border-radius:50px;padding:15px 32px;font-size:14px}button:hover{background:#fff9ed;color:#160f28}#open{position:absolute;bottom:9vh}dialog{background:#160f28ed;color:inherit;border:none;width:min(420px,94vw);padding:56px 26px 36px}dialog::backdrop{background:#10082199;backdrop-filter:blur(12px)}input{display:block;width:100%;margin:24px auto;padding:14px;background:none;border:none;border-bottom:1px solid;color:white;font-size:16px;text-align:center}#close{position:absolute;top:5px;right:5px;border:none;padding:6px 12px;font-size:24px}output{display:block;margin-top:14px}
+*{box-sizing:border-box}body{margin:0;background:#160f28;color:#fff9ed;font-family:Arial,sans-serif;overflow:hidden;text-align:center}main{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding-bottom:5vh}h1{width:min(85vw,132vh);margin:0 0 clamp(22px,4vh,54px);flex:none}h1 svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 1px 5px #10071940)}p,button{font:bold clamp(12px,1vw,16px)/1.55 Arial;letter-spacing:.14em;margin:0}button{cursor:pointer;background:none;color:inherit;border:1px solid;border-radius:50px;padding:15px 32px;font-size:14px}button:hover{background:#fff9ed;color:#160f28}#open{position:absolute;bottom:9vh}dialog{background:#160f28ed;color:inherit;border:none;width:min(420px,94vw);padding:56px 26px 36px}dialog::backdrop{background:#10082199;backdrop-filter:blur(12px)}input{display:block;width:100%;margin:24px auto;padding:14px;background:none;border:none;border-bottom:1px solid;color:white;font-size:16px;text-align:center}#close{position:absolute;top:5px;right:5px;border:none;padding:6px 12px;font-size:24px}output{display:block;margin-top:14px}
 
 main{touch-action:pinch-zoom;padding-bottom:5dvh}
 #open{bottom:max(9dvh,calc(env(safe-area-inset-bottom) + 14px))}
 @media(max-height:500px){
-main{padding-bottom:18dvh}.emblem{width:17dvh}h1{font-size:min(14vw,17dvh);margin:2dvh 0}
+main{padding-bottom:18dvh}h1{width:min(80vw,122dvh);margin:2dvh 0 4dvh}
 #open{bottom:max(3dvh,env(safe-area-inset-bottom));padding:10px 24px}
 }
 #ig{position:fixed;right:max(22px,env(safe-area-inset-right));top:calc(16px + env(safe-area-inset-top));padding:10px;color:inherit}
@@ -46,16 +46,29 @@ main p span { display:block }
     to {opacity:1;translate:0 0}
   }
   #scene {animation:fade 1050ms ease-out backwards}
-  main .emblem {animation:reveal 720ms ease-out 260ms backwards}
-  main h1 {animation:reveal 680ms cubic-bezier(.2,.7,.2,1) 560ms backwards}
+  main .wing {animation:fade 720ms ease-out 260ms backwards}
+  main .letters {animation:reveal 680ms cubic-bezier(.2,.7,.2,1) 560ms backwards}
   main span {animation:reveal 540ms ease-out 980ms backwards}
   main span + span {animation-delay:1280ms}
   #open {animation:fade 500ms ease-out 1650ms backwards}
 }
-</style><div id="scene" aria-hidden="true"><div id="light"></div><div id="grain"></div></div><main><svg class="emblem" aria-hidden="true" viewBox="0 0 57 28" fill="white" xmlns="http://www.w3.org/2000/svg">
+</style><div id="scene" aria-hidden="true"><div id="light"></div><div id="grain"></div></div><main><h1 aria-label="VINDICTA">
+<svg aria-hidden="true" viewBox="0 0 237 30" fill="white" xmlns="http://www.w3.org/2000/svg">
+ <g class="wing" transform="translate(0 1) scale(.91 1)">
   <path d="M0 4.5C11.3-1.6 24.9 1.5 30 18.9C36.7 13 45.6 8.6 53.8 6.1C44.7 11 36.1 19.5 29.8 27.7Q29.4 28.2 28.9 27.5C22.5 17 14.5 8.5 0 4.5Z"/>
   <path d="M31.3 14.7C36.3 6.6 46.5.9 57 .4C48.5 3.5 39.9 8.9 31.3 14.7Z"/>
-</svg><h1>VINDICTA</h1><p><span>FOUNDED BY TWO.</span> <span>INSPIRED BY TWELVE.</span></p><p id=open>COMING SOON</p></main>
+ </g>
+ <g class="letters" fill-rule="evenodd">
+  <path d="M54 2H66Q63 3.8 63 8V22Q63 26.5 66 28H54Q57 26.5 57 22V8Q57 4 54 2Z"/>
+  <path d="M69 2H77L94 20V9Q94 4.5 90.5 2H99Q96 4 96 9V29L74 6.5V21Q74 26 77.5 28H69Q72 26 72 21V6Z"/>
+  <path d="M102 2H114C125 2 131 6.6 131 14.6S125.3 28 114 28H102Q105 26 105 22V8Q105 4 102 2ZM111 3.6V26.4H114C121 26.4 124.3 22 124.3 15S120.6 3.6 114 3.6Z"/>
+  <path d="M134 2H146Q143 3.8 143 8V22Q143 26.5 146 28H134Q137 26.5 137 22V8Q137 4 134 2Z"/>
+  <path d="M174 3L174.5 10C172 5.4 169 3 165 3C159 3 156 8.6 156 15S159.3 27 165 27Q171.5 27 175 19L174 26.3Q169 28.6 164 28.6C155 28.6 149.3 23 149.3 15.2C149.3 7 155.7 1.4 165 1.4Q169 1.4 174 3Z"/>
+  <path d="M179 2H206L207 9Q203 3.6 197 3.6H195.5V22Q195.5 26.5 199 28H186Q189.5 26.5 189.5 22V3.6H188Q182 3.6 178 9Z"/>
+  <path transform="translate(-2 0)" d="M205 28Q208 26 210 22L221 1L233 23Q235 26.5 239 28H225Q228.5 26.6 226.5 23L225 20H213L211.5 23Q210 26.5 214 28ZM214 18.2H224L219 8.5Z"/>
+ </g>
+</svg>
+</h1><p><span>FOUNDED BY TWO.</span> <span>INSPIRED BY TWELVE.</span></p><p id=open>COMING SOON</p></main>
 <a hidden id="ig" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
 <script>
 const instagram = '' // Official handle without @
