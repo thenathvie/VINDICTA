@@ -13,6 +13,10 @@ main{padding-bottom:18dvh}img{width:12dvh}h1{font-size:min(14vw,17dvh);margin:2d
 #scene {overflow:hidden;isolation:isolate}
 .plane {inset:-3%}
 canvas {width:100%;height:100%}
+#scene::after {
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse 75% 54% at 50% 49%,rgba(0,0,0,var(--shade,0)) 48%,transparent 100%)
+}
 #light {background:linear-gradient(155deg,#5430fd,transparent 58%,#ff4018);opacity:0}
 #grain {inset:-36px;opacity:.068}
 @media (prefers-reduced-motion:no-preference) {
@@ -33,6 +37,7 @@ canvas {width:100%;height:100%}
  }
 }
 /* V0.4 — The entrance plays once per page load. */
+main{text-shadow:0 1px 5px #10071980} main p{text-shadow:0 1px 4px #090414e0,0 0 14px #09041499}
 main p span { display:block }
 @media (prefers-reduced-motion:no-preference) {
   @keyframes fade { from {opacity:0} to {opacity:1} }
@@ -58,10 +63,52 @@ if(instagram){
 }
 // Twelve ridges in four depth planes. Only resize repaints the terrain.
 const light=document.querySelector('#light')
+// Internal art directions: sky, distant-to-near ridges, drift duration multiplier.
+const worlds=[
+ ['Origin',null,null,1],
+ ['Abyss','030925 093783 007fa9','168aba 14438b 0b1c54 020819',1.45],
+ ['Eden','092921 396035 9d881b','a78f27 286039 12392c 17150f',1.18],
+ ['Inferno','280511 920d19 e6480a','fa5510 b20e06 49061b 110304',.76],
+ ['Ether','321660 84428e d58599','c2719e 7a4da3 4a366d 241534',1.34],
+ ['Solaris','641d14 c45d10 eaba52','ec9d24 a9420d 632016 200e09',1.09],
+ ['Frost','102847 35698e 8cbbc5','7cb2c5 32669b 153061 060e24',1.39],
+ ['Venom','18052c 490a78 861ccb','94c217 397419 112918 080210',.83],
+ ['Velvet','1f062a 6e1047 b32b46','bc1b3c 55103a 2a0934 0f0416',1.23],
+ ['Nostalgia','49302c 975536 cea563','d59050 844128 492922 211817',1.15],
+ ['Mirage','211062 4633bb ee559e','eb4b94 256999 4a197e 140832',.88],
+ ['Eclipse','080808 494949 999999','acacac 595959 292929 060606',1.52]
+]
+function chooseWorld(){
+ let pool=worlds
+ try {
+  const last=sessionStorage.getItem('vindicta.last')
+  pool=worlds.filter(([name])=>name!==last)
+ } catch {}
+ const pick=pool[Math.floor(Math.random()*pool.length)]
+ try {sessionStorage.setItem('vindicta.last',pick[0])} catch {}
+ return pick
+}
+const [world,sky,ridges,tempo]=chooseWorld()
+function ramp(hex,count){
+ const stops=hex.split(' ').map(color=>color.match(/../g).map(pair=>parseInt(pair,16)))
+ return Array.from({length:count},(_,i)=>{
+  const t=i*(stops.length-1)/(count-1),k=Math.min(Math.floor(t),stops.length-2)
+  return stops[k].map((v,c)=>v+(stops[k+1][c]-v)*(t-k))
+ })
+}
+const skyColors=sky&&ramp(sky,512),rockColors=ridges&&ramp(ridges,12)
+{
+ const shade={Solaris:.46,Frost:.42,Venom:.45,Eclipse:.42,Nostalgia:.36,Ether:.34,Velvet:.08,Origin:.25}
+ document.querySelector('#scene').style.setProperty('--shade',shade[world]??.32)
+}
+if(sky){
+ light.style.background='linear-gradient(155deg,#'+sky.split(' ')[1]+',transparent 58%,#'+ridges.split(' ')[0]+')'
+ light.style.animationDuration=9*tempo+'s'
+}
 const planes=[[-.28,.14,24],[.51,-.26,19],[-.83,.39,15],[1.16,-.52,12]].map(([dx,dy,period])=>{
  const plane=document.createElement('div')
  plane.className='plane'
- plane.style.cssText='--dx:'+dx+'%;--dy:'+dy+'%;--period:'+period+'s'
+ plane.style.cssText='--dx:'+dx+'%;--dy:'+dy+'%;--period:'+period*tempo+'s'
  plane.append(document.createElement('canvas'))
  light.before(plane)
  return plane
@@ -98,12 +145,22 @@ function n(x,y){let i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,k=i+j*73;u*=u*(3
     while(l>=first && y<=b[l])l--
     if(l>=first){
      const t=Math.min(1,(y-b[l])*5),tone=tones[l]
+     if(rockColors){
+      const rock=rockColors[l],shade=1-.29*t
+      a[k]=rock[0]*shade+g;a[k+1]=rock[1]*shade+g;a[k+2]=rock[2]*shade+g
+     }else{
      a[k]=tone[0]-t*tone[1]+g
      a[k+1]=tone[2]+g
      a[k+2]=tone[3]+t*15+g
+     }
     }else if(p===0){
      const m=n(x*4,y*5)*.15+y*1.35+.06*Math.sin(x*6)
-     a[k]=39+209*m+g;a[k+1]=34+42*m+g;a[k+2]=100+18*m+g
+     if(skyColors){
+      const color=skyColors[Math.max(0,Math.min(511,Math.round(m*511)))]
+      a[k]=color[0]+g;a[k+1]=color[1]+g;a[k+2]=color[2]+g
+     }else{
+      a[k]=39+209*m+g;a[k+1]=34+42*m+g;a[k+2]=100+18*m+g
+     }
     }else continue
     a[k+3]=255
    }
