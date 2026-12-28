@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VINDICTA</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#160f28;color:#fff9ed;font-family:Arial,sans-serif;overflow:hidden;text-align:center}main{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding-bottom:5vh}h1{width:min(85vw,132vh);margin:0 0 clamp(22px,4vh,54px);flex:none}h1 svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 1px 5px #10071940)}p,button{font:bold clamp(12px,1vw,16px)/1.55 Arial;letter-spacing:.14em;margin:0}button{cursor:pointer;background:none;color:inherit;border:1px solid;border-radius:50px;padding:15px 32px;font-size:14px}button:hover{background:#fff9ed;color:#160f28}#open{position:absolute;bottom:9vh}dialog{background:#160f28ed;color:inherit;border:none;width:min(420px,94vw);padding:56px 26px 36px}dialog::backdrop{background:#10082199;backdrop-filter:blur(12px)}input{display:block;width:100%;margin:24px auto;padding:14px;background:none;border:none;border-bottom:1px solid;color:white;font-size:16px;text-align:center}#close{position:absolute;top:5px;right:5px;border:none;padding:6px 12px;font-size:24px}output{display:block;margin-top:14px}
+*{box-sizing:border-box}body{margin:0;background:#160f28;color:#fff9ed;font-family:Arial,sans-serif;overflow:hidden;text-align:center}main{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding-bottom:5vh}h1{width:min(82vw,122vh);margin:0 0 clamp(22px,4vh,54px);flex:none}h1 svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 6px #1007194d)}p,button{font:bold clamp(12px,1vw,16px)/1.55 Arial;letter-spacing:.14em;margin:0}button{cursor:pointer;background:none;color:inherit;border:1px solid;border-radius:50px;padding:15px 32px;font-size:14px}button:hover{background:#fff9ed;color:#160f28}#open{position:absolute;bottom:9vh}dialog{background:#160f28ed;color:inherit;border:none;width:min(420px,94vw);padding:56px 26px 36px}dialog::backdrop{background:#10082199;backdrop-filter:blur(12px)}input{display:block;width:100%;margin:24px auto;padding:14px;background:none;border:none;border-bottom:1px solid;color:white;font-size:16px;text-align:center}#close{position:absolute;top:5px;right:5px;border:none;padding:6px 12px;font-size:24px}output{display:block;margin-top:14px}
 
 main{touch-action:pinch-zoom;padding-bottom:5dvh}
 #open{bottom:max(9dvh,calc(env(safe-area-inset-bottom) + 14px))}
@@ -46,26 +46,26 @@ main p span { display:block }
     to {opacity:1;translate:0 0}
   }
   #scene {animation:fade 1050ms ease-out backwards}
-  main .wing {animation:fade 720ms ease-out 260ms backwards}
-  main .letters {animation:reveal 680ms cubic-bezier(.2,.7,.2,1) 560ms backwards}
+  main h1 {animation:reveal 920ms cubic-bezier(.2,.7,.2,1) 340ms backwards}
   main span {animation:reveal 540ms ease-out 980ms backwards}
   main span + span {animation-delay:1280ms}
   #open {animation:fade 500ms ease-out 1650ms backwards}
 }
 </style><div id="scene" aria-hidden="true"><div id="light"></div><div id="grain"></div></div><main><h1 aria-label="VINDICTA">
-<svg aria-hidden="true" viewBox="0 0 206 36" fill="white" xmlns="http://www.w3.org/2000/svg">
- <g class="wing" transform="translate(0 4) scale(.91 1)">
+<svg aria-hidden="true" viewBox="0 0 222 36" fill="#fff9ed" xmlns="http://www.w3.org/2000/svg">
+ <g transform="translate(0 4) scale(.72 1)">
   <path d="M0 4.5C11.3-1.6 24.9 1.5 30 18.9C36.7 13 45.6 8.6 53.8 6.1C44.7 11 36.1 19.5 29.8 27.7Q29.4 28.2 28.9 27.5C22.5 17 14.5 8.5 0 4.5Z"/>
   <path d="M31.3 14.7C36.3 6.6 46.5.9 57 .4C48.5 3.5 39.9 8.9 31.3 14.7Z"/>
  </g>
- <g class="letters" transform="translate(-1.5 0)" fill-rule="evenodd">
-  <path d="M56 6Q59 3 62 5C59 11 53 24 52 30Q46 32 46 28Q49 17 56 6Z"/>
-  <path d="M58 31Q56 28 59 22L67 6Q69 3 73 5Q77 12 78 22C81 12 86 3 90 2Q93 1 92 4Q85 15 82 29Q81 32 76 30C73 26 72 16 70 13C67 19 64 29 60 32Z"/>
-  <path d="M93 8C103 1 126 2 119 15C115 23 101 30 91 32Q85 32 87 27L94 11Q91 11 93 8ZM102 9Q99 15 94 26C104 23 115 15 114 11Q113 7 102 9Z"/>
-  <path d="M127 6Q130 3 133 5C127 16 123 26 122 30Q116 33 116 28Q119 17 127 6Z"/>
-  <path d="M151 15C159 3 145 10 139 18C128 33 148 24 155 18C153 25 134 38 129 28C124 18 146 0 155 4C162 7 155 15 151 15Z"/>
-  <path d="M161 7C169 4 189 2 197 3Q191 6 178 8C172 18 170 29 165 32Q161 32 162 28Q164 19 170 10Q157 13 161 7Z"/>
-  <path d="M176 30Q177 26 181 22Q176 20 182 18L185 18Q196 4 200 4Q205 3 204 9C202 19 201 27 206 32Q197 32 196 21L187 22Q180 33 176 30ZM191 17L197 16L198 9Z"/>
+ <g fill-rule="evenodd">
+  <path d="M46 4C38 10 45 23 39 32C51 26 44 14 46 4Z"/>
+  <path d="M51 31C56 24 53 13 51 6C61 1 68 19 75 23C74 14 75 7 82 4C77 12 78 22 79 32C67 26 63 14 56 11C57 20 57 28 51 31Z"/>
+  <path d="M85 9C99-1 116 5 113 18C111 28 99 32 84 31C91 24 85 17 92 11C91 17 94 24 91 28C110 26 115 3 85 9Z"/>
+  <path d="M125 4C117 10 124 23 118 32C130 26 123 14 125 4Z"/>
+  <path d="M160 6C148 0 131 10 131 22C131 34 150 35 159 23C150 29 136 29 137 20C138 12 149 8 160 6Z"/>
+  <path d="M161 12C167 2 181 8 194 3C187 11 168 8 161 12Z"/><path d="M179 7C169 14 176 23 169 32C181 28 175 19 179 7Z"/>
+  <path d="M182 31C190 23 195 14 201 4C207 17 211 26 222 30C209 34 203 22 200 13C194 22 191 29 182 31Z"/>
+  <path d="M184 25C189 19 199 19 204 21C197 21 191 23 184 25Z"/>
  </g>
 </svg>
 </h1><p><span>FOUNDED BY TWO.</span> <span>INSPIRED BY TWELVE.</span></p><p id=open>COMING SOON</p></main>
